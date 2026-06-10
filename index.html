@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cost Manager</title>
+
+    <!-- Bootstrap CSS for layout and components -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+
+    <!-- Google Charts library for pie and bar charts -->
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+    <!-- Our custom database library -->
+    <script src="db.js"></script>
+
+    <!-- Our custom styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold fs-4">💰 Cost Manager</span>
+</nav>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="container my-4">
+
+    <!-- ===== ROW 1: Add Cost Form ===== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Add New Cost
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+
+                        <div class="col-md-3">
+                            <label class="form-label">Sum (USD)</label>
+                            <input
+                                type="number"
+                                id="costSum"
+                                class="form-control"
+                                placeholder="e.g. 50"
+                                min="0"
+                            />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Category</label>
+                            <select id="costCategory" class="form-select">
+                                <option value="Food">Food</option>
+                                <option value="Education">Education</option>
+                                <option value="Health">Health</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Housing">Housing</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Description</label>
+                            <input
+                                type="text"
+                                id="costDescription"
+                                class="form-control"
+                                placeholder="e.g. Grocery shopping"
+                            />
+                        </div>
+
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button
+                                id="addCostBtn"
+                                class="btn btn-primary w-100"
+                            >
+                                Add Cost
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Success / error message area -->
+                    <div id="addCostMessage" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 2: Monthly Report ===== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white fw-bold">
+                    Monthly Report
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-md-3">
+                            <label class="form-label">Year</label>
+                            <input
+                                type="number"
+                                id="reportYear"
+                                class="form-control"
+                                value="2026"
+                            />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Month</label>
+                            <select id="reportMonth" class="form-select">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button
+                                id="getReportBtn"
+                                class="btn btn-success w-100"
+                            >
+                                Get Report
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Report table output -->
+                    <div id="reportOutput" class="mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 3: Charts side by side ===== -->
+    <div class="row mb-4">
+
+        <!-- Pie Chart -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-warning fw-bold">
+                    Pie Chart — Costs by Category
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 align-items-end mb-3">
+
+                        <div class="col-6">
+                            <label class="form-label">Year</label>
+                            <input
+                                type="number"
+                                id="pieYear"
+                                class="form-control"
+                                value="2026"
+                            />
+                        </div>
+
+                        <div class="col-6">
+                            <label class="form-label">Month</label>
+                            <select id="pieMonth" class="form-select">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button id="showPieBtn" class="btn btn-warning w-100 mb-3">
+                        Show Pie Chart
+                    </button>
+
+                    <div id="pieChartDiv"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-info fw-bold">
+                    Bar Chart — Monthly Totals
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 align-items-end mb-3">
+
+                        <div class="col-6">
+                            <label class="form-label">Year</label>
+                            <input
+                                type="number"
+                                id="barYear"
+                                class="form-control"
+                                value="2026"
+                            />
+                        </div>
+
+                    </div>
+
+                    <button id="showBarBtn" class="btn btn-info w-100 mb-3">
+                        Show Bar Chart
+                    </button>
+
+                    <div id="barChartDiv"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- end row 3 -->
+
+</div>
+<!-- end container -->
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- Main application script -->
+<script src="app.js"></script>
+
+</body>
+</html>

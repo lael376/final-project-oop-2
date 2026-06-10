@@ -1,0 +1,48 @@
+/*
+ * style.css
+ * Cost Manager Application Styles
+ */
+
+/* General body styling */
+body
+{
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar bottom margin */
+nav
+{
+    margin-bottom: 0;
+}
+
+/* Card hover effect */
+.card
+{
+    border-radius: 8px;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover
+{
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12) !important;
+}
+
+/* Chart containers minimum height */
+#pieChartDiv,
+#barChartDiv
+{
+    min-height: 320px;
+}
+
+/* Report table styling */
+#reportOutput table
+{
+    font-size: 0.95rem;
+}
+
+/* Alert messages */
+.alert
+{
+    font-size: 0.9rem;
+}
